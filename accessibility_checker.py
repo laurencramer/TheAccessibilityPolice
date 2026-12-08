@@ -9,7 +9,6 @@
 
 import requests
 from bs4 import BeautifulSoup
-from fast_a11y import fast_a11y
 
 
 # Some sites reject the default python-requests User-Agent
@@ -434,7 +433,3 @@ if __name__ == "__main__":
 
     analysis_results = analyze_page(soup)
     display_results(analysis_results)
-
-    # Testing fast_a11y
-    # fast_a11y_results = fast_a11y(html)
-    # print(fast_a11y_results["violations"])
