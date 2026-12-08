@@ -34,3 +34,36 @@ The current version runs nine accessibility checks:
 
 An important note is that a found issue doesn’t always represent a confirmed WCAG failure. Some issues require manual review to determine if the element is actually inaccessible.
 
+## 3. Technical Architecture & Application Flow
+The general workflow is:
+```
+User enters URL
+--> get_webpage
+--> Retrieve HTML
+--> parse_html
+--> BeautifulSoup Object
+--> analyze_page
+--> Run Accessibility Checks
+--> Return Issue Dictionaries
+--> Display Results
+```
+### Main Functions
+**Module**: accessibility_checker.py
+- get_webpage(url): Retrieves webpage HTML using Requests.
+- parse_html(html): Parses HTML using BeautifulSoup.
+- check_page_title(soup): Checks for a missing page title.
+- check_images(soup): Checks images for alt attributes.
+- check_forms(soup): Checks form inputs for labels.
+- check_headings(soup): Checks heading structure.
+- check_links(soup): Checks for empty links.
+- check_language(soup): Checks for a missing language attribute.
+- check_empty_headings(soup): Checks for empty headings.
+- check_empty_buttons(soup): Checks for empty buttons.
+- check_table_headers(soup): Checks for missing table header cells.
+- analyze_page(soup): Runs the accessibility checks and collects findings.
+
+**Module**: app.py
+
+The Streamlit app takes the URL, calls the accessibility checker, and displays the returned issues. Results are shown in individual cards and include the issue type, severity, affected HTML, WCAG reference, user impact, and recommended fix.
+
+
