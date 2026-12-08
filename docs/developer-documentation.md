@@ -9,3 +9,28 @@ The project is intended as an initial accessibility screening tool rather than a
 - requirements.txt: Contains the required Python packages
 
 ## 2. Implemented Project Specs
+### 2.1 Implemented Features
+The following functionality is currently implemented:
+- Website URL input through a Streamlit interface.
+- HTML retrieval using Requests.
+- HTML parsing using BeautifulSoup.
+- Nine automated accessibility checks.
+- Severity levels: High, Medium, and Low.
+- WCAG references for identified issues.
+- Descriptions of potential user impact.
+- Recommended fixes for identified issues.
+
+### 2.2 Accessibility Checks
+The current version runs nine accessibility checks:
+- **Missing page title** (WCAG 2.4.2) - Identifies pages without a descriptive title.
+- **Missing alt text** (WCAG 1.1.1) - Identifies images without an alt attribute.
+- **Form input without label** (WCAG 1.3.1, 3.3.2) - Identifies form inputs that don’t have an associated accessible label.
+- **Incorrect heading structure** (WCAG 1.3.1) - Identifies problematic heading hierarchies, such as skipped heading levels.
+- **Empty link** (WCAG 2.4.4) - Identifies links that don’t have a discernible accessible name.
+- **Missing language attribute** (WCAG 3.1.1) - Identifies HTML documents that don’t declare a primary language.
+- **Empty heading** (WCAG 1.3.1) - Identifies heading elements without meaningful content.
+- **Empty button** (WCAG 4.1.2) - Identifies buttons that don’t have an accessible name.
+- **Missing table headers** (WCAG 1.3.1) - Identifies data tables that lack appropriate header cells.
+
+An important note is that a found issue doesn’t always represent a confirmed WCAG failure. Some issues require manual review to determine if the element is actually inaccessible.
+
