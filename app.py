@@ -237,7 +237,7 @@ if analyze:
                 severity = issue["severity"].lower()
                 issue_type = issue["type"]
                 description = issue["description"]
-                element = html_module.escape(issue["element"])
+                element = issue["element"]
                 wcag = issue["wcag"]
                 user_impact = issue["user_impact"]
                 recommended_fix = issue["recommended_fix"]
