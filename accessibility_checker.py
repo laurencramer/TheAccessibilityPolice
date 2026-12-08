@@ -65,6 +65,10 @@ def parse_html(html):
     soup = BeautifulSoup(html, 'html.parser')
     return soup
 
+def get_line(tag):
+    # Line number in the downloaded HTML where the tag starts (None if unknown)
+    return getattr(tag, "sourceline", None)
+
 def check_page_title(soup):
     """
     Checks if the website has a non-empty <title> element in the <head> section. Evaluates the page title against
@@ -84,6 +88,7 @@ def check_page_title(soup):
             "type": "Missing page title",
             "severity": "High",
             "element": str(title) if title else "No specific HTML element found",
+            "line": get_line(title),
             "description": "The website doesn't have a title or the title is empty.",
             "user_impact": "Users may have difficulty identifying the page in search results or browser tabs.",
             "wcag": "2.4.2",
@@ -112,6 +117,7 @@ def check_images(soup):
                 "type": "Missing alt text",
                 "severity": "High",
                 "element": str(img),
+                "line": get_line(img),
                 "description": "An image is missing an alt text attribute.",
                 "user_impact": "Users who rely on screen readers won't know what the image represents.",
                 "wcag": "1.1.1",
@@ -151,6 +157,7 @@ def check_forms(soup):
                     "type": "Form input without label",
                     "severity": "High",
                     "element": str(input_field),
+                    "line": get_line(input_field),
                     "description": "A form input is missing an associated label.",
                     "user_impact": "Users who rely on screen readers might not know what information the form is asking them to enter.",
                     "wcag": "1.3.1, 3.3.2",
@@ -182,6 +189,7 @@ def check_headings(soup):
                 "type": "Incorrect heading structure",
                 "severity": "Medium",
                 "element": str(heading),
+                "line": get_line(heading),
                 "description": "Heading level " + str(current_level) + " follows heading level " + str(previous_level) + ", which may confuse users.",
                 "user_impact": "Users who rely on screen readers might have difficulty understanding the content hierarchy.",
                 "wcag": "1.3.1",
@@ -218,6 +226,7 @@ def check_links(soup):
                 "type": "Empty link",
                 "severity": "Medium",
                 "element": str(link),
+                "line": get_line(link),
                 "description": "There's a link that exists but has no text content.",
                 "user_impact": "Users who rely on screen readers might not know the purpose of the link.",
                 "wcag": "2.4.4",
@@ -243,6 +252,7 @@ def check_language(soup):
             "type": "Missing language attribute",
             "severity": "Medium",
             "element": "<html>",
+            "line": get_line(soup.find('html')),
             "description": "The <html> tag is missing a 'lang' attribute or it's empty.",
             "user_impact": "Users who rely on screen readers might not have the correct pronunciation or interpretation of the content.",
             "wcag": "3.1.1",
@@ -283,6 +293,7 @@ def check_empty_headings(soup):
             "type": "Empty heading",
             "severity": "Low",
             "element": str(heading),
+            "line": get_line(heading),
             "description": "A heading tag is present but has no text content.",
             "user_impact": "Users who rely on screen readers might have difficulty understanding the content hierarchy.",
             "wcag": "1.3.1",
@@ -314,6 +325,7 @@ def check_empty_buttons(soup):
             "type": "Empty button",
             "severity": "Medium",
             "element": str(button),
+            "line": get_line(button),
             "description": "A button is present but has no text content.",
             "user_impact": "Users who rely on screen readers might not know the purpose of the button.",
             "wcag": "4.1.2",
@@ -365,6 +377,7 @@ def check_table_headers(soup):
                 "type": "Missing table headers",
                 "severity": "Medium",
                 "element": str(table),
+                "line": get_line(table),
                 "description": "This table doesn't appear to have any header cells.",
                 "user_impact": "Users who rely on screen readers might have difficulty understanding what the information in each row or column represents.",
                 "wcag": "1.3.1",

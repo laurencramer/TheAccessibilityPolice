@@ -266,6 +266,8 @@ if analyze:
                             unsafe_allow_html=True
                         )
                     st.write(description)
+                    if issue.get("line"):
+                                            st.markdown(f"**Line:** {issue['line']}")
                     st.code(element, language="html")
                     st.markdown(f"**WCAG:** {wcag}")
                     st.markdown(f"**User Impact:** {user_impact}")
