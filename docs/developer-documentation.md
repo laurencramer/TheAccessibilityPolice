@@ -66,4 +66,21 @@ User enters URL
 
 The Streamlit app takes the URL, calls the accessibility checker, and displays the returned issues. Results are shown in individual cards and include the issue type, severity, affected HTML, WCAG reference, user impact, and recommended fix.
 
+## 4. Installation & Deployment Considerations
+The user-facing installation and startup instructions are documented in `README.md`.
+The application requires:
+- Python (3.14)
+- Requests
+- BeautifulSoup4
+- Streamlit
 
+No API keys, databases, or administrator privileges are required.
+
+Developers should be aware that some websites might block automated requests. In addition, websites that rely heavily on JavaScript might not return all their content through Requests.
+
+## 5. Known Issues & Limitations
+The program has several limitations:
+- **False positives**: Some accessible elements might be flagged because their labels or accessible names are provided through alternative HTML or ARIA.
+- **JavaScript content**: The checker doesn't execute JavaScript, so that content might be missed.
+- **Incomplete WCAG coverage**: Only nine categories of potential issues are checked.
+- **Manual review required**: The automated findings aren’t always confirmed WCAG violations and sometimes need to be reviewed in context.
