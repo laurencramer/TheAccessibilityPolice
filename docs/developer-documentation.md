@@ -4,9 +4,9 @@ The app takes a website URL, retrieves its HTML, analyzes the page for potential
 The project is intended as an initial accessibility screening tool rather than a replacement for a comprehensive accessibility audit. It focuses on issues that can be identified through static HTML analysis and presents findings in a way that can be understood by both technical and nontechnical users.
 
 ### 1.1 Project Structure
-- app.py: Handles the Streamlit interface and displays results.
-- accessibility_checker.py: Retrieves webpages, parses HTML, and performs accessibility checks.
-- requirements.txt: Contains the required Python packages
+- `app.py`: Handles the Streamlit interface and displays results.
+- `accessibility_checker.py`: Retrieves webpages, parses HTML, and performs accessibility checks.
+- `requirements.txt`: Contains the required Python packages
 
 ## 2. Implemented Project Specs
 ### 2.1 Implemented Features
@@ -49,18 +49,18 @@ User enters URL
 ```
 ### Main Functions
 **Module**: accessibility_checker.py
-- get_webpage(url): Retrieves webpage HTML using Requests.
-- parse_html(html): Parses HTML using BeautifulSoup.
-- check_page_title(soup): Checks for a missing page title.
-- check_images(soup): Checks images for alt attributes.
-- check_forms(soup): Checks form inputs for labels.
-- check_headings(soup): Checks heading structure.
-- check_links(soup): Checks for empty links.
-- check_language(soup): Checks for a missing language attribute.
-- check_empty_headings(soup): Checks for empty headings.
-- check_empty_buttons(soup): Checks for empty buttons.
-- check_table_headers(soup): Checks for missing table header cells.
-- analyze_page(soup): Runs the accessibility checks and collects findings.
+- `get_webpage(url)`: Retrieves webpage HTML using Requests.
+- `parse_html(html)`: Parses HTML using BeautifulSoup.
+- `check_page_title(soup)`: Checks for a missing page title.
+- `check_images(soup)`: Checks images for alt attributes.
+- `check_forms(soup)`: Checks form inputs for labels.
+- `check_headings(soup)`: Checks heading structure.
+- `check_links(soup)`: Checks for empty links.
+- `check_language(soup)`: Checks for a missing language attribute.
+- `check_empty_headings(soup)`: Checks for empty headings.
+- `check_empty_buttons(soup)`: Checks for empty buttons.
+- `check_table_headers(soup)`: Checks for missing table header cells.
+- `analyze_page(soup)`: Runs the accessibility checks and collects findings.
 
 **Module**: app.py
 
@@ -84,3 +84,13 @@ The program has several limitations:
 - **JavaScript content**: The checker doesn't execute JavaScript, so that content might be missed.
 - **Incomplete WCAG coverage**: Only nine categories of potential issues are checked.
 - **Manual review required**: The automated findings aren’t always confirmed WCAG violations and sometimes need to be reviewed in context.
+
+## 6. Future Development
+Potential improvements include:
+- Expanding testing to improve accuracy and reduce false positives.
+- Adding checks for additional ARIA attributes.
+- Implementing color contrast analysis.
+- Allowing users to export results as CSV, JSON, or PDF.
+
+## 7. Conclusion
+The Accessibility Police provides a foundation for identifying common website accessibility issues through automated HTML analysis. Although it doesn't replace an accessibility audit, it helps users recognize potential accessibility problems and understand how those problems may affect others.
