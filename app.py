@@ -13,12 +13,16 @@ import accessibility_checker
 import html as html_module
 
 
+# Configure the Streamlit app's page settings
 st.set_page_config(
     page_title="The Accessibility Police",
     page_icon="🔍",
     layout="wide"
 )
 
+
+# Apply custom CSS styles to the Streamlit app dashboard
+# These styles control the background color, header styling, input containers, buttons, issue cards, and more.
 st.markdown("""
 <style>
 .stApp {
@@ -131,6 +135,7 @@ div[class*="st-key-issue-card-low-"] {
 """, unsafe_allow_html=True
 )
 
+# Display the app title and subtitle in a jumbotron-style header
 st.markdown("""
 <div class="jumbotron">
     <div class="jumbotron-title">The Accessibility Police</div>
@@ -138,7 +143,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# URL Input Container
+# Creates a container for the URL input field and analyze button
 with st.container(border=True, key="url-container"):
     st.markdown("Enter a website URL:")
     url = st.text_input("Website URL", placeholder="https://example.com", label_visibility="collapsed", key="url_input")
@@ -147,7 +152,7 @@ with st.container(border=True, key="url-container"):
         use_container_width=True
 )
 
-# Analyze the website when the button is clicked
+# Run the accessibility analysis if the analyze button is clicked
 if analyze:
     html = accessibility_checker.get_webpage(url)
 
@@ -156,6 +161,7 @@ if analyze:
                     "that blocks automated requests, have a certificate problem, or the URL may be incorrect.")
         st.stop()
 
+    # Parse the HTML and analyze the page for accessibility issues
     soup = accessibility_checker.parse_html(html)
     results = accessibility_checker.analyze_page(soup)
 
@@ -172,6 +178,7 @@ if analyze:
         "Missing table headers"
     ]   
 
+    # Map each issue category to a corresponding Material icon
     issue_icons = {
         "Missing page title": ":material/description:",
         "Missing alt text": ":material/image:",
@@ -223,7 +230,7 @@ if analyze:
                     </div>
                 """, unsafe_allow_html=True)
     
-    # Display the detailed issues in the main area
+    # Display the detailed issues in the main area as separate cards
     with main:
         if results:
             for i, issue in enumerate(results):
