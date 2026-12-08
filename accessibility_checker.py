@@ -23,7 +23,14 @@ REQUEST_HEADERS = {
 
 
 def get_webpage(url):
-    # Retrieve website
+    """
+    Retrieves a website's HTML content. Adds https if not included, then sends a GET request to the URL.
+
+    Args:
+        url (str): The website URL to retrieve.
+    Returns:
+        str: The website HTML content, or None if an error occurred.
+    """
     url = url.strip()
     if not url.startswith("http://") and not url.startswith("https://"):
         url = "https://" + url
@@ -46,15 +53,29 @@ def get_webpage(url):
             return None
     
 def parse_html(html):
-    # Parse HTML with BeautifulSoup
-    
+    """
+    Parses HTML content with BeautifulSoup.
+
+    Args:
+        html (str): The HTML content to be parsed.
+
+    Returns:
+        BeautifulSoup: The parsed object of the website HTML.
+    """
     soup = BeautifulSoup(html, 'html.parser')
     return soup
 
 def check_page_title(soup):
-    # Check for a non-empty <title> (WCAG 2.4.2)
-    # Success Criterion 2.4.2: Web pages have titles that describe topic or purpose.
+    """
+    Checks if the website has a non-empty <title> element in the <head> section. Evaluates the page title against
+    WCAG 2.4.2 Success Criterion. (Web pages have titles that describe topic or purpose.)
+
+    Args:
+        soup (BeautifulSoup): The parsed website HTML.
     
+    Returns:
+        list: A list of issues found related to missing page titles.
+    """
     issues = []
     title = soup.find('title')
 
@@ -72,9 +93,16 @@ def check_page_title(soup):
     return issues
 
 def check_images(soup):
-    # Find images missing alt text (WCAG 1.1.1)
-    # Success Criterion 1.1.1: All non-text content that is presented to the user has a text alternative that serves the equivalent purpose.
-    
+    """
+    Finds images that don't have an alt text attribute. Evaluates images against WCAG 1.1.1 Success Criterion.
+    (All non-text content that is presented to the user has a text alternative that serves the equivalent purpose.)
+
+    Args:
+        soup (BeautifulSoup): The parsed website HTML.
+
+    Returns:
+        list: A list of issues found related to missing alt text.
+    """
     images = soup.find_all('img')
     issues = []
 
@@ -93,9 +121,17 @@ def check_images(soup):
     return issues
 
 def check_forms(soup):
-    # Find form inputs without labels (WCAG 1.3.1, 3.3.2)
-    # Success Criterion 1.3.1: Information, structure, and relationships conveyed through presentation can be programmatically determined or are available in text.
-    # Success Criterion 3.3.2: Labels or instructions are provided when content requires user input.
+    """
+    Finds form inputs that don't have an associated label. Evaluates form inputs against WCAG 1.3.1 and 3.3.2 Success Criteria
+    (Information, structure, and relationships conveyed through presentation can be programmatically determined or are available in text;
+    Success Criterion 3.3.2: Labels or instructions are provided when content requires user input.)
+    
+    Args:
+        soup (BeautifulSoup): The parsed website HTML.
+
+    Returns:
+        list: A list of issues found related to form inputs without labels.
+    """
     
     forms = soup.find_all("form")
     issues = []
@@ -124,9 +160,17 @@ def check_forms(soup):
     return issues
 
 def check_headings(soup):
-    # Check heading structure (WCAG 1.3.1)
-    # Success Criterion 1.3.1: Information, structure, and relationships conveyed through presentation can be programmatically determined or are available in text.
+    """
+    Checks heading structure for proper order. Evaluates headings against WCAG 1.3.1 Success Criterion. (Information, structure,
+    and relationships conveyed through presentation can be programmatically determined or are available in text.)
     
+    Args:
+        soup (BeautifulSoup): The parsed website HTML.
+    
+    Returns:
+        list: A list of issues found related to incorrect heading hierarchy.
+    """
+
     headings = soup.find_all(['h1', 'h2', 'h3', 'h4', 'h5', 'h6'])
     issues = []
     previous_level = 0
@@ -148,9 +192,16 @@ def check_headings(soup):
     return issues
 
 def check_links(soup):
-    # Check for empty or unclear links (WCAG 2.4.4)
-    # Success Criterion 2.4.4: The purpose of each link can be determined from the link text alone or from the link text together with its programmatically determined link context, except where the purpose of the link would be ambiguous to users in general.
+    """
+    Checks for links that don't have any text content or an accessible name. Evaluates links against WCAG 2.4.4 Success Criterion.
+    (The purpose of each link can be determined from the link text alone or from the link text together with its programmatically determined link context, except where the purpose of the link would be ambiguous to users in general.)
     
+    Args:
+        soup (BeautifulSoup): The parsed website HTML.
+    
+    Returns:
+        list: A list of issues found related to empty links.
+    """
     links = soup.find_all('a')
     issues = []
     for link in links:
